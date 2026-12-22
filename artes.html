@@ -3,78 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>gForc_ART - Galeria de Desenhos</title>
+    <title>yuArts - Galeria de Desenhos</title>
     <!-- Fonte Serifada para títulos e Sans-serif para os textos -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   
     <link rel="stylesheet" href="artes.css">
+    
+    
+    
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    
+    
+    
+    
 </head>
 <body>
 
     <!-- Cabeçalho / Navbar -->
-    <header class="navbar">
-        <div class="navbar-top">
-            <div class="logo-container">
-                <div class="logo-icon">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
-                        <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
-                        <path d="M2 2l7.586 7.586"></path>
-                        <circle cx="11" cy="11" r="2"></circle>
-                    </svg>
-                </div>
-                <span class="brand-name">gForc_ART</span>
-            </div>
 
-            <!-- Botão Hambúrguer -->
-            <button id="menu-toggle" class="menu-btn" aria-label="Menu" aria-expanded="false">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="3" y1="6" x2="21" y2="6"></line>
-                    <line x1="3" y1="12" x2="21" y2="12"></line>
-                    <line x1="3" y1="18" x2="21" y2="18"></line>
-                </svg>
-            </button>
-        </div>
-
-        <!-- Menu Dropdown que abre para baixo -->
-        <nav id="dropdown-menu" class="dropdown-menu">
-            <ul class="nav-links">
-                <li>
-                    <a href="index.html">
-                        <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
-                        </svg>
-                        Início
-                    </a>
-                </li>
-                <li>
-                    <a href="personagens.html">
-                        <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
-                        </svg>
-                        Personagens
-                    </a>
-                </li>
-                <li>
-                    <a href="artes.html">
-                        <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
-                        </svg>
-                        Desenhos
-                    </a>
-                </li>
-                <li>
-<li id="adminLink" style="display:none;">
-    <a href="configuracoes.html">
-        Configurações
+<header class="navbar">
+    <a class="logo" href="index(3).html" aria-label="gForcArt - Início">
+        <span class="logo-icon">
+            <i class="fa-solid fa-feather-pointed"></i>
+        </span>
+        <span class="logo-text">yuArts</span>
     </a>
-</li>
-                </li>
-            </ul>
-        </nav>
-    </header>
+
+    <button class="menu-toggle" id="menuToggle"
+        aria-label="Abrir menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="nav-drawer" id="navDrawer" aria-label="Navegação principal">
+        <ul>
+            <li>
+                <a href="index(3).html">
+                    <i class="fa-solid fa-house"></i> Início
+                </a>
+            </li>
+            <li>
+                <a href="personagens-1.html">
+                    <i class="fa-solid fa-users"></i> Personagens
+                </a>
+            </li>
+            <li>
+                <a href="artes.html" class="active">
+                    <i class="fa-solid fa-palette"></i> Desenhos
+                </a>
+            </li>
+            <li id="adminLink" style="display:none;">
+                <a href="configuracoes.html">
+                    <i class="fa-solid fa-gear"></i> Configurações
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
 
     <!-- Conteúdo Principal -->
     <main class="content">
@@ -89,11 +81,12 @@
     </main>
     
     <footer class="footer">
-    © 2026 gForc_ART. Todos os direitos reservados.
+    © 2026 yuArts. Todos os direitos reservados.
 </footer>
 
 <script type="module" src="auth-navbar.js"></script>
 
-    <script src="artes.js"></script>
+<script type="module" src="artes.js"></script>
+
 </body>
 </html>

@@ -1,39 +1,81 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // --- LÓGICA DO MENU DROPDOWN ---
-    const menuToggle = document.getElementById('menu-toggle');
-    const dropdownMenu = document.getElementById('dropdown-menu');
 
-    menuToggle.addEventListener('click', () => {
-        const isOpen = dropdownMenu.classList.toggle('open');
-        menuToggle.setAttribute('aria-expanded', isOpen);
-    });
+import { db } from "./firebase-config.js";
 
-    // --- LÓGICA DOS CARDS DE PERSONAGENS (INSERÇÃO VIA JS) ---
-    const galleryGrid = document.getElementById('gallery-grid');
+import {
+    collection,
+    getDocs
+} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-    // Insira a lista de personagens aqui quando desejar
-    const personagens = [];
+document.addEventListener("DOMContentLoaded", () => {
 
-    function renderCards(cards) {
-        galleryGrid.innerHTML = '';
+    // MENU MOBILE
+    const menuToggle = document.getElementById("menuToggle");
+    const navDrawer = document.getElementById("navDrawer");
 
-        cards.forEach(personagem => {
-            const cardElement = document.createElement('div');
-            cardElement.classList.add('card');
+    if (menuToggle && navDrawer) {
+        menuToggle.addEventListener("click", () => {
+            const aberto = navDrawer.classList.toggle("open");
+            menuToggle.setAttribute("aria-expanded", aberto);
+        });
 
-            cardElement.innerHTML = `
-                <img src="${personagem.imagem}" alt="${personagem.nome}">
-                <div class="card-info">
-                    <h3 class="card-title">${personagem.nome}</h3>
-                    <p class="card-subtitle">${personagem.categoria}</p>
-                </div>
-            `;
-
-            galleryGrid.appendChild(cardElement);
+        navDrawer.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                navDrawer.classList.remove("open");
+                menuToggle.setAttribute("aria-expanded", "false");
+            });
         });
     }
 
-    if (personagens.length > 0) {
-        renderCards(personagens);
+    const galleryGrid = document.getElementById("gallery-grid");
+
+    // CARREGAR ARTES DO FIRESTORE
+    async function carregarArtes() {
+        galleryGrid.textContent = "Carregando desenhos...";
+
+        try {
+            const resultado = await getDocs(collection(db, "artes"));
+
+            galleryGrid.innerHTML = "";
+
+            if (resultado.empty) {
+                galleryGrid.textContent = "Ainda não há desenhos publicados.";
+                return;
+            }
+
+            resultado.docs.forEach(documento => {
+                const arte = documento.data();
+
+                const card = document.createElement("article");
+                card.className = "card";
+
+                const imagem = document.createElement("img");
+                imagem.src = arte.imagemBase64 || "";
+                imagem.alt = arte.titulo || "Desenho";
+                imagem.loading = "lazy";
+
+                const info = document.createElement("div");
+                info.className = "card-info";
+
+                const titulo = document.createElement("h3");
+                titulo.className = "card-title";
+                titulo.textContent = arte.titulo || "Sem título";
+
+                const descricao = document.createElement("p");
+                descricao.className = "card-subtitle";
+                descricao.textContent = arte.descricao || "Sem descrição.";
+
+                info.append(titulo, descricao);
+                card.append(imagem, info);
+
+                galleryGrid.appendChild(card);
+            });
+
+        } catch (erro) {
+            console.error("Erro ao carregar desenhos:", erro);
+            galleryGrid.textContent =
+                "Não foi possível carregar os desenhos. Tente novamente.";
+        }
     }
+
+    carregarArtes();
 });

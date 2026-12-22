@@ -3,88 +3,86 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>gForce_ART - Ficha de Personagem</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta name="theme-color" content="#1d291d">
+  <title>Ficha de Personagem | yuArts</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="ficha.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="ficha(1).css">
+  <link rel="stylesheet" href="ficha-temas.css">
 </head>
 <body>
-
-  <!-- Navbar -->
   <header class="navbar">
-    <div class="logo">
-      <span class="logo-icon"><i class="fa-solid fa-paint-brush"></i></span>
-      <span class="logo-text">gForce_ART</span>
-    </div>
+    <a class="logo" href="index.html">
+      <span class="logo-icon">✧</span>
+      <span class="logo-text">yuArts</span>
+    </a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir Menu">
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
       <i class="fa-solid fa-bars"></i>
     </button>
 
-    <!-- Menu Drawer Dropdown -->
     <nav class="nav-drawer" id="navDrawer">
       <ul>
-        <li>
-          <a href="index.html">
-            <i class="fa-solid fa-house"></i> Início
-          </a>
-        </li>
-        <li>
-          <a href="personagens.html" class="active">
-            <i class="fa-solid fa-users"></i> Personagens
-          </a>
-        </li>
-        <li>
-          <a href="artes.html">
-            <i class="fa-solid fa-image"></i> Desenhos
-          </a>
-        </li>
-               <li id="adminLink" style="display:none;">
-    <a href="configuracoes.html">
-        Configurações
-    </a>
-</li>
+        <li><a href="index(3).html"><i class="fa-solid fa-house"></i> Início</a></li>
+        <li><a href="personagens-1.css" class="active"><i class="fa-solid fa-users"></i> Personagens</a></li>
+        <li><a href="artes.html"><i class="fa-solid fa-image"></i> Desenhos</a></li>
+        <li id="adminLink" style="display:none;"><a href="configuracoes.html"><i class="fa-solid fa-sliders"></i> Configurações</a></li>
       </ul>
     </nav>
   </header>
 
-  <!-- Conteúdo Principal / Ficha de Personagem -->
   <main class="container">
     <div class="back-navigation">
-      <a href="personagens.html" class="btn-back">
-        <i class="fa-solid fa-arrow-left"></i> Voltar para a galeria
+      <a href="personagens-1.html" class="btn-back">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Voltar ao arquivo</span>
       </a>
+      <span class="breadcrumb">ARQUIVO <i class="fa-solid fa-angle-right"></i> FICHA DO PERSONAGEM</span>
+    </div>
+
+    <div class="page-heading">
+      <span class="heading-ornament">✧</span>
+      <p>REGISTRO DOS MUNDOS</p>
+
+      <span class="heading-divider"><i></i> ✧ <i></i></span>
     </div>
 
     <section id="characterContainer" class="character-wrapper">
       <div class="loading-state">
         <i class="fa-solid fa-spinner fa-spin"></i>
-        <p>Carregando dados do personagem...</p>
+        <p>Desvendando os registros...</p>
+        <span>Um instante, viajante.</span>
       </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <span>✧</span>
+    <p>yuArts <i>·</i> Cada personagem é um universo</p>
+  </footer>
 
   <script>
     const menuToggle = document.getElementById('menuToggle');
     const navDrawer = document.getElementById('navDrawer');
 
     if (menuToggle && navDrawer) {
-      menuToggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        navDrawer.classList.toggle('open');
+      menuToggle.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const isOpen = navDrawer.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
       });
 
-      document.addEventListener('click', (e) => {
-        if (!navDrawer.contains(e.target) && !menuToggle.contains(e.target)) {
+      document.addEventListener('click', (event) => {
+        if (!navDrawer.contains(event.target) && !menuToggle.contains(event.target)) {
           navDrawer.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
         }
       });
     }
   </script>
-
-  <!-- Script Firebase & Lógica do Personagem<--></-->
+  <script type="module" src="auth-navbar.js"></script>
   <script type="module" src="ficha.js"></script>
 </body>
 </html>

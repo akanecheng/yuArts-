@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1d291d">
+
+    <title>Gerenciar Artes | yuArts</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="addartes.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a class="logo" href="index(3).html">
+            <span class="logo-icon">✧</span>
+            <span class="logo-text">yuArts</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Abrir menu" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav class="nav-drawer" id="navDrawer">
+            <ul>
+                <li><a href="index(3).html">Início</a></li>
+                <li><a href="personagens-1.html">Personagens</a></li>
+                <li><a href="artes.html">Desenhos</a></li>
+                <li><a href="configuracoes.html">Configurações</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+
+    <main class="admin-container">
+
+        <div class="back-navigation">
+            <a href="artes.html">
+                <i class="fa-solid fa-arrow-left"></i>
+                Voltar à galeria
+            </a>
+        </div>
+
+
+        <div class="page-heading">
+            <span>✧</span>
+            <p>ACERVO ARTÍSTICO</p>
+            <h1>Gerenciar desenhos</h1>
+            <div class="heading-divider">✧</div>
+            <small>Organize, publique e preserve suas criações.</small>
+        </div>
+
+
+        <!-- FORMULÁRIO -->
+
+        <section class="admin-section">
+
+            <div class="section-heading">
+                <i class="fa-solid fa-feather-pointed"></i>
+
+                <div>
+                    <h2 id="form-title">Adicionar desenho</h2>
+                    <p>Preencha as informações da nova arte.</p>
+                </div>
+            </div>
+
+
+            <form id="art-form">
+
+                <input type="hidden" id="art-id">
+
+
+                <!-- IMAGEM -->
+
+                <div class="form-group">
+
+                    <label for="art-image">
+                        Imagem do desenho
+                    </label>
+
+                    <label for="art-image" class="upload-area" id="upload-area">
+
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                        <strong>Escolher imagem</strong>
+
+                        <span>Selecione uma imagem do seu dispositivo.</span>
+
+                        <input
+                            type="file"
+                            id="art-image"
+                            accept="image/*"
+                            hidden
+                        >
+
+                    </label>
+
+                    <div id="image-preview-container" hidden>
+                        <img id="image-preview" alt="Prévia do desenho">
+
+                        <button type="button" id="remove-image">
+                            <i class="fa-solid fa-trash"></i>
+                            Remover imagem
+                        </button>
+                    </div>
+
+                    <small>As imagens serão comprimidas antes de serem salvas.</small>
+
+                </div>
+
+
+                <!-- TÍTULO -->
+
+                <div class="form-group">
+
+                    <label for="art-title">Título da arte</label>
+
+                    <input
+                        type="text"
+                        id="art-title"
+                        maxlength="100"
+                        placeholder="Ex.: O despertar da floresta"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- DESCRIÇÃO -->
+
+                <div class="form-group">
+
+                    <label for="art-description">Descrição</label>
+
+                    <textarea
+                        id="art-description"
+                        rows="4"
+                        maxlength="1000"
+                        placeholder="Conte um pouco sobre essa criação..."
+                    ></textarea>
+
+                </div>
+
+
+                <!-- PERSONAGENS -->
+
+                <div class="form-group">
+
+                    <label>Personagens relacionados</label>
+
+                    <p class="field-description">
+                        Selecione todos os personagens que aparecem ou estão relacionados à arte.
+                    </p>
+
+                    <div id="characters-selection" class="characters-selection">
+
+                        <p>Carregando personagens...</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BOTÕES -->
+
+                <div class="form-actions">
+
+                    <button type="submit" id="btn-save-art">
+                        <i class="fa-solid fa-plus"></i>
+                        Publicar desenho
+                    </button>
+
+                    <button type="button" id="btn-cancel-edit" hidden>
+                        Cancelar edição
+                    </button>
+
+                </div>
+
+                <p id="form-message" role="status"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- LISTA DE ARTES -->
+
+        <section class="admin-section published-section">
+
+            <div class="section-heading">
+
+                <i class="fa-solid fa-images"></i>
+
+                <div>
+                    <h2>Artes publicadas</h2>
+                    <p>Gerencie os desenhos que já fazem parte do acervo.</p>
+                </div>
+
+            </div>
+
+            <div id="published-arts">
+
+                <p>Carregando artes...</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="site-footer">
+        <span>✧</span>
+        <p>yuArts · Cada personagem é um universo</p>
+    </footer>
+
+
+    <script type="module" src="addartes.js"></script>
+
+</body>
+</html>

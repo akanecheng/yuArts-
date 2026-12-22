@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#283522">
+    <title>yuArts | Um universo para explorar</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style(4)-1.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a class="logo" href="index.html" aria-label="yuArts - Início">
+            <span class="logo-icon"><i class="fa-solid fa-feather-pointed"></i></span>
+            <span class="logo-text">yuArts</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav class="nav-drawer" id="navDrawer" aria-label="Navegação principal">
+            <ul>
+                <li><a href="index(3).html" class="active"><i class="fa-solid fa-house"></i> Início</a></li>
+                <li><a href="personagens-1.html"><i class="fa-solid fa-users"></i> Personagens</a></li>
+                <li><a href="artes.html"><i class="fa-solid fa-palette"></i> Desenhos</a></li>
+                <li id="adminLink" style="display:none;"><a href="configuracoes.html"><i class="fa-solid fa-gear"></i> Configurações</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-art" aria-hidden="true"></div>
+            <div class="hero-vines hero-vines-left" aria-hidden="true">✧ ❀</div>
+            <div class="hero-vines hero-vines-right" aria-hidden="true">❀ ✧</div>
+
+            <div class="hero-content">
+                <div class="eyebrow"><span></span> Um mundo além da imaginação <span></span></div>
+                <p class="hero-kicker" id="artist-subtitle">BEM-VINDO AO MEU UNIVERSO ARTÍSTICO</p>
+                <h1 class="main-title" id="artist-title">yuArts</h1>
+                <div class="title-ornament"><span></span><i class="fa-solid fa-star"></i><span></span></div>
+                <p class="description" id="artist-description">
+                    Um universo de personagens, ilustrações e histórias esperando para ser descoberto. Entre, explore e encontre sua próxima aventura.
+                </p>
+                <a class="hero-button" href="personagens-1.html">
+                    <span>Conheça nossos personagens</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <div class="hero-note"><i class="fa-solid fa-sparkles"></i> Histórias, arte e fantasia em um só lugar</div>
+            </div>
+
+            <a class="scroll-cue" href="#explorar" aria-label="Rolar para explorar">
+                <span>Explore</span><i class="fa-solid fa-chevron-down"></i>
+            </a>
+        </section>
+
+        <section class="quick-links" id="explorar" aria-label="Explore o yuArts">
+            <a href="personagens-1.html" class="quick-link">
+                <span class="quick-icon"><i class="fa-solid fa-users"></i></span>
+                <span class="quick-title">Personagens</span>
+                <span class="quick-caption">Conheça suas histórias</span>
+            </a>
+            <span class="quick-divider" aria-hidden="true">✦</span>
+            <a href="artes.html" class="quick-link">
+                <span class="quick-icon"><i class="fa-solid fa-palette"></i></span>
+                <span class="quick-title">Desenhos</span>
+                <span class="quick-caption">Explore a galeria</span>
+            </a>
+            <span class="quick-divider" aria-hidden="true">✦</span>
+            <a href="configuracoes.html" class="quick-link admin-shortcut" id="adminQuickLink" style="display:none;">
+                <span class="quick-icon"><i class="fa-solid fa-sliders"></i></span>
+                <span class="quick-title">Configurações</span>
+                <span class="quick-caption">Personalize o espaço</span>
+            </a>
+        </section>
+
+        <section class="home-content">
+            <aside class="welcome-card">
+                <div class="section-label"><span>✧</span> PORTAL DO UNIVERSO <span>✧</span></div>
+                <div class="welcome-avatar-wrap">
+                    <div class="avatar-container">
+                        <img id="artist-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=500&auto=format&fit=crop" alt="Foto da artista">
+                    </div>
+                    <span class="badge" id="artist-badge">
+                        <i id="badge-icon" class="fa-solid fa-palette"></i>
+                        <span id="badge-text">Artista</span>
+                    </span>
+                </div>
+                <h2>Boas-vindas, viajante!</h2>
+                <p>Este é um cantinho para dar vida a personagens, compartilhar desenhos e construir mundos que merecem ser conhecidos.</p>
+                <div class="welcome-quote">“O mundo fica mais divertido quando você deixa suas ideias sairem”</div>
+                <span class="welcome-flower" aria-hidden="true">❀</span>
+            </aside>
+
+            <section class="highlights">
+                <div class="section-heading">
+                    <span class="heading-line"></span>
+                    <div>
+                        <p class="section-label">DESCUBRA O QUE HÁ POR AQUI</p>
+                        <h2>Em destaque</h2>
+                    </div>
+                    <span class="heading-line"></span>
+                </div>
+
+                <div class="highlight-grid">
+                    <a class="highlight-card character-highlight" href="personagens-1.html">
+                        <div class="highlight-image">
+                            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=900&auto=format&fit=crop" alt="Paisagem fantástica entre montanhas">
+                            <span class="image-mark"><i class="fa-solid fa-user-astronaut"></i></span>
+                        </div>
+                        <div class="highlight-info">
+                            <span>✦ PERSONAGENS ✦</span>
+                            <h3>Habitantes deste mundo</h3>
+                            <p>Histórias, personalidades e segredos.</p>
+                            <span class="card-more">Explorar <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+
+                    <a class="highlight-card art-highlight" href="artes.html">
+                        <div class="highlight-image">
+                            <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?q=80&w=900&auto=format&fit=crop" alt="Luz dourada atravessando uma floresta">
+                            <span class="image-mark"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                        </div>
+                        <div class="highlight-info">
+                            <span>✦ GALERIA ✦</span>
+                            <h3>Fragmentos de imaginação</h3>
+                            <p>Ilustrações e criações artísticas.</p>
+                            <span class="card-more">Ver desenhos <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+
+                    <a class="highlight-card world-highlight" href="personagens.html">
+                        <div class="highlight-image">
+                            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=900&auto=format&fit=crop" alt="Floresta verde iluminada pelo sol">
+                            <span class="image-mark"><i class="fa-solid fa-leaf"></i></span>
+                        </div>
+                        <div class="highlight-info">
+                            <span>✦ UNIVERSO yuArts ✦</span>
+                            <h3>Um mundo para descobrir</h3>
+                            <p>Entre em um universo de possibilidades.</p>
+                            <span class="card-more">Começar jornada <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-ornament"><span></span><i class="fa-solid fa-butterfly"></i><span></span></div>
+        <a class="footer-brand" href="index(3).html">¡yuArts!</a>
+        <p>Fiquem a vontade <span>♡</span></p>
+        <div class="social-links">
+            <a href="https://www.instagram.com/iyushiw_00?cnvx=MWx1bmxuY2JtODJxZw==" id="link-instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" id="link-secondary" target="_blank" rel="noopener noreferrer" aria-label="Rede social"><i class="fa-solid fa-circle-nodes"></i></a>
+            <a href="#" id="link-artstation" target="_blank" rel="noopener noreferrer" aria-label="ArtStation"><i class="fa-brands fa-artstation"></i></a>
+        </div>
+        <small>© 2026 yuArts. Todos os direitos reservados.</small>
+    </footer>
+
+    <script type="module" src="auth-navbar.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

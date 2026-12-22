@@ -1,0 +1,273 @@
+/* Temas individuais: aplicados somente dentro de .character-sheet */
+.character-sheet[data-theme="fadas"] {
+  --forest: #493052;
+  --forest-deep: #291d35;
+  --forest-soft: #65436f;
+  --moss: #a77bb4;
+  --sage: #d4a8d8;
+  --cream: #fff0fb;
+  --paper: #fbf0fa;
+  --paper-deep: #f0dff0;
+  --gold: #d6a9d2;
+  --gold-light: #f0d2ed;
+  --ink: #3e2b43;
+  --muted: #806b83;
+  --line: rgba(142, 91, 153, .28);
+}
+.character-sheet[data-theme="fadas"] .profile-header {
+  background: linear-gradient(115deg, rgba(48,31,61,.97), rgba(104,65,116,.94));
+}
+.character-sheet[data-theme="fadas"] .info-section { background: rgba(255,246,255,.88); }
+.character-sheet[data-theme="fadas"] .relation-item { background: #f8eafa; }
+.character-sheet[data-theme="fadas"] .relation-avatar { background: #493052; }
+.character-sheet[data-theme="fadas"] .no-image { background: linear-gradient(145deg,#76517f,#35243e); }
+
+.character-sheet[data-theme="sombrio"] {
+  --forest: #38212b;
+  --forest-deep: #171116;
+  --forest-soft: #4b2c39;
+  --moss: #875064;
+  --sage: #a87983;
+  --cream: #f2e8df;
+  --paper: #f4ece7;
+  --paper-deep: #e8d9d0;
+  --gold: #a98a56;
+  --gold-light: #d0b77f;
+  --ink: #30252a;
+  --muted: #796a6d;
+  --line: rgba(117, 72, 87, .3);
+}
+.character-sheet[data-theme="sombrio"] .profile-header {
+  background: linear-gradient(115deg, rgba(20,15,20,.98), rgba(65,34,48,.96));
+}
+.character-sheet[data-theme="sombrio"] .info-section { background: rgba(250,243,238,.9); }
+.character-sheet[data-theme="sombrio"] .relation-item { background: #eee3dd; }
+.character-sheet[data-theme="sombrio"] .relation-avatar { background: #38212b; }
+.character-sheet[data-theme="sombrio"] .no-image { background: linear-gradient(145deg,#563344,#1b141a); }
+
+.character-sheet[data-theme="celestial"] {
+  --forest: #263e67;
+  --forest-deep: #101b32;
+  --forest-soft: #34527e;
+  --moss: #557aa9;
+  --sage: #8ba9d1;
+  --cream: #edf4ff;
+  --paper: #f0f5fc;
+  --paper-deep: #dfe9f6;
+  --gold: #9bb8df;
+  --gold-light: #d0e0f6;
+  --ink: #26364e;
+  --muted: #687d99;
+  --line: rgba(76, 111, 160, .28);
+}
+.character-sheet[data-theme="celestial"] .profile-header {
+  background: linear-gradient(115deg, rgba(13,26,51,.98), rgba(38,65,108,.95));
+}
+.character-sheet[data-theme="celestial"] .info-section { background: rgba(246,250,255,.9); }
+.character-sheet[data-theme="celestial"] .relation-item { background: #e7effa; }
+.character-sheet[data-theme="celestial"] .relation-avatar { background: #263e67; }
+.character-sheet[data-theme="celestial"] .no-image { background: linear-gradient(145deg,#466b9c,#15233f); }
+
+/* =====================================
+   AZUL CLARO
+===================================== */
+
+.character-sheet[data-theme="azul"] {
+    --forest: #477da8;
+    --forest-deep: #244d70;
+    --forest-soft: #6da4ce;
+    --moss: #8bbbdc;
+    --sage: #b8d9ef;
+    --cream: #edf7ff;
+    --paper: #f3f9ff;
+    --paper-deep: #dcecf8;
+    --gold: #83b9df;
+    --gold-light: #c6e4f8;
+    --ink: #29445c;
+    --muted: #718ba1;
+    --line: rgba(71, 125, 168, .28);
+}
+
+.character-sheet[data-theme="azul"] .profile-header {
+    background: linear-gradient(115deg, #244d70, #6da4ce);
+}
+
+.character-sheet[data-theme="azul"] .info-section {
+    background: rgba(243, 249, 255, .94);
+}
+
+.character-sheet[data-theme="azul"] .relation-item {
+    background: #e3f1fc;
+}
+
+.character-sheet[data-theme="azul"] .relation-avatar {
+    background: #477da8;
+}
+
+.character-sheet[data-theme="azul"] .no-image {
+    background: linear-gradient(145deg, #83b9df, #244d70);
+}
+
+
+/* =====================================
+   VERMELHO VIBRANTE
+===================================== */
+
+.character-sheet[data-theme="vermelho"] {
+    --forest: #b51f32;
+    --forest-deep: #6e101e;
+    --forest-soft: #dc3549;
+    --moss: #ed5364;
+    --sage: #f3a0a8;
+    --cream: #fff0f0;
+    --paper: #fff7f5;
+    --paper-deep: #f8dede;
+    --gold: #d64b55;
+    --gold-light: #f5b4b9;
+    --ink: #51232a;
+    --muted: #986b70;
+    --line: rgba(181, 31, 50, .25);
+}
+
+.character-sheet[data-theme="vermelho"] .profile-header {
+    background: linear-gradient(115deg, #710d1c, #df263e);
+}
+
+.character-sheet[data-theme="vermelho"] .info-section {
+    background: rgba(255, 247, 245, .94);
+}
+
+.character-sheet[data-theme="vermelho"] .relation-item {
+    background: #fce5e5;
+}
+
+.character-sheet[data-theme="vermelho"] .relation-avatar {
+    background: #b51f32;
+}
+
+.character-sheet[data-theme="vermelho"] .no-image {
+    background: linear-gradient(145deg, #ed5364, #6e101e);
+}
+
+
+/* =====================================
+   ROSA
+===================================== */
+
+.character-sheet[data-theme="rosa"] {
+    --forest: #b75c82;
+    --forest-deep: #74334f;
+    --forest-soft: #d47da0;
+    --moss: #df9ab6;
+    --sage: #f0bfd1;
+    --cream: #fff2f7;
+    --paper: #fff8fb;
+    --paper-deep: #f5e0e9;
+    --gold: #d88eaa;
+    --gold-light: #f4c8d9;
+    --ink: #573445;
+    --muted: #99798a;
+    --line: rgba(183, 92, 130, .25);
+}
+
+.character-sheet[data-theme="rosa"] .profile-header {
+    background: linear-gradient(115deg, #74334f, #d47da0);
+}
+
+.character-sheet[data-theme="rosa"] .info-section {
+    background: rgba(255, 248, 251, .94);
+}
+
+.character-sheet[data-theme="rosa"] .relation-item {
+    background: #fceaf1;
+}
+
+.character-sheet[data-theme="rosa"] .relation-avatar {
+    background: #b75c82;
+}
+
+.character-sheet[data-theme="rosa"] .no-image {
+    background: linear-gradient(145deg, #d47da0, #74334f);
+}
+
+
+/* =====================================
+   AMARELO SOLAR
+===================================== */
+
+.character-sheet[data-theme="amarelo"] {
+    --forest: #a87920;
+    --forest-deep: #654711;
+    --forest-soft: #d2a33c;
+    --moss: #e1bd5e;
+    --sage: #f1d98e;
+    --cream: #fff9e8;
+    --paper: #fffdf4;
+    --paper-deep: #f5ebc9;
+    --gold: #d6ae48;
+    --gold-light: #f5dfa0;
+    --ink: #59451e;
+    --muted: #95815a;
+    --line: rgba(168, 121, 32, .25);
+}
+
+.character-sheet[data-theme="amarelo"] .profile-header {
+    background: linear-gradient(115deg, #76500f, #d2a33c);
+}
+
+.character-sheet[data-theme="amarelo"] .info-section {
+    background: rgba(255, 253, 244, .95);
+}
+
+.character-sheet[data-theme="amarelo"] .relation-item {
+    background: #faf0cf;
+}
+
+.character-sheet[data-theme="amarelo"] .relation-avatar {
+    background: #a87920;
+}
+
+.character-sheet[data-theme="amarelo"] .no-image {
+    background: linear-gradient(145deg, #e1bd5e, #76500f);
+}
+
+
+/* =====================================
+   PRETO / OBSIDIANA
+===================================== */
+
+.character-sheet[data-theme="preto"] {
+    --forest: #34343d;
+    --forest-deep: #111116;
+    --forest-soft: #50505d;
+    --moss: #777786;
+    --sage: #a5a5b3;
+    --cream: #eeeeF2;
+    --paper: #f2f2f5;
+    --paper-deep: #dedee5;
+    --gold: #77778b;
+    --gold-light: #c2c2d0;
+    --ink: #292932;
+    --muted: #777782;
+    --line: rgba(65, 65, 80, .25);
+}
+
+.character-sheet[data-theme="preto"] .profile-header {
+    background: linear-gradient(115deg, #111116, #41414e);
+}
+
+.character-sheet[data-theme="preto"] .info-section {
+    background: rgba(242, 242, 245, .96);
+}
+
+.character-sheet[data-theme="preto"] .relation-item {
+    background: #e6e6ec;
+}
+
+.character-sheet[data-theme="preto"] .relation-avatar {
+    background: #34343d;
+}
+
+.character-sheet[data-theme="preto"] .no-image {
+    background: linear-gradient(145deg, #777786, #111116);
+}

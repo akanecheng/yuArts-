@@ -1,5 +1,3 @@
-
-
 import {
     collection,
     addDoc,
@@ -11,7 +9,7 @@ import {
 
 import { db } from "./firebase-config.js";
 
-console.log("🔥 ADDPERS.JS COMEÇOU A RODAR");
+console.log("🔥 ADDPERS.JS iniciado");
 
 let base64ImageComprimida = "";
 let personagensExistentes = [];
@@ -20,220 +18,153 @@ let personagensCompletos = [];
 
 document.addEventListener("DOMContentLoaded", async () => {
 
-    /* =========================
-       MENU
-    ========================= */
+    // =====================================
+    // MENU
+    // =====================================
 
     const menuToggle = document.getElementById("menuToggle");
     const navDrawer = document.getElementById("navDrawer");
 
     if (menuToggle && navDrawer) {
-
         menuToggle.addEventListener("click", () => {
             navDrawer.classList.toggle("open");
         });
-
     }
 
 
-    /* =========================
-       CAMPOS
-    ========================= */
+    // =====================================
+    // CAMPOS DO FORMULÁRIO
+    // =====================================
 
-    const inputName =
-        document.getElementById("char-name");
+    const inputName = document.getElementById("char-name");
+    const inputAge = document.getElementById("char-age");
+    const inputGender = document.getElementById("char-gender");
+    const inputOccupation = document.getElementById("char-occupation");
 
-    const inputAge =
-        document.getElementById("char-age");
+    const inputSummary = document.getElementById("char-summary");
+    const inputPersonality = document.getElementById("char-personality");
+    const inputBio = document.getElementById("char-bio");
+    const inputCuriosities = document.getElementById("char-curiosities");
 
-    const inputGender =
-        document.getElementById("char-gender");
+    const inputFile = document.getElementById("char-image-file");
+    const inputColor = document.getElementById("char-card-color");
 
-    const inputOccupation =
-        document.getElementById("char-occupation");
+    // Tema da ficha
+    const inputTheme = document.getElementById("char-sheet-theme");
 
-    const inputSummary =
-        document.getElementById("char-summary");
+    // Prévia da ficha
+    const sheetPreview = document.getElementById("sheet-preview");
 
-    const inputPersonality =
-        document.getElementById("char-personality");
+    const form = document.getElementById("char-form");
+    const relationsContainer = document.getElementById("relations-container");
+    const btnAddRelation = document.getElementById("btn-add-relation");
 
-    const inputBio =
-        document.getElementById("char-bio");
-
-    const inputCuriosities =
-        document.getElementById("char-curiosities");
-
-    const inputFile =
-        document.getElementById("char-image-file");
-
-    const inputColor =
-        document.getElementById("char-card-color");
+    if (!form) {
+        console.error("Formulário #char-form não encontrado.");
+        return;
+    }
 
 
-    /* =========================
-       PREVIEW CARD
-    ========================= */
+    // =====================================
+    // ELEMENTOS DA PRÉVIA
+    // =====================================
 
-    const pvGalleryImg =
-        document.getElementById("pv-gallery-img");
+    const pvGalleryImg = document.getElementById("pv-gallery-img");
+    const pvGalleryName = document.getElementById("pv-gallery-name");
+    const pvNoImage = document.getElementById("pv-no-image");
 
-    const pvGalleryName =
-        document.getElementById("pv-gallery-name");
+    const pvSheetImg = document.getElementById("pv-sheet-img");
+    const pvSheetName = document.getElementById("pv-sheet-name");
+    const pvSheetNoImage = document.getElementById("pv-sheet-no-image");
 
-    const pvNoImage =
-        document.getElementById("pv-no-image");
+    const pvSheetStats = document.getElementById("pv-sheet-stats");
 
+    const pvSummary = document.getElementById("pv-summary");
+    const pvPersonality = document.getElementById("pv-personality");
+    const pvBio = document.getElementById("pv-bio");
+    const pvCuriosities = document.getElementById("pv-curiosities");
 
-    /* =========================
-       PREVIEW FICHA
-    ========================= */
+    const summarySection = document.getElementById("preview-summary-section");
+    const personalitySection = document.getElementById("preview-personality-section");
+    const historySection = document.getElementById("preview-history-section");
+    const curiositiesSection = document.getElementById("preview-curiosities-section");
 
-    const pvSheetImg =
-        document.getElementById("pv-sheet-img");
-
-    const pvSheetName =
-        document.getElementById("pv-sheet-name");
-
-    const pvSheetNoImage =
-        document.getElementById("pv-sheet-no-image");
-
-    const pvSheetStats =
-        document.getElementById("pv-sheet-stats");
-
-    const pvSummary =
-        document.getElementById("pv-summary");
-
-    const pvPersonality =
-        document.getElementById("pv-personality");
-
-    const pvBio =
-        document.getElementById("pv-bio");
-
-    const pvCuriosities =
-        document.getElementById("pv-curiosities");
+    const relationsSection = document.getElementById("preview-relations-section");
+    const pvRelationsList = document.getElementById("pv-relations-list");
 
 
-    const summarySection =
-        document.getElementById("preview-summary-section");
+    // =====================================
+    // FUNÇÃO DE SEGURANÇA
+    // =====================================
 
-    const personalitySection =
-        document.getElementById("preview-personality-section");
-
-    const historySection =
-        document.getElementById("preview-history-section");
-
-    const curiositiesSection =
-        document.getElementById("preview-curiosities-section");
-
-    const relationsSection =
-        document.getElementById("preview-relations-section");
-
-    const pvRelationsList =
-        document.getElementById("pv-relations-list");
+    function escaparHTML(texto) {
+        return String(texto ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
 
 
-    /* =========================
-       RELAÇÕES
-    ========================= */
-
-    const relationsContainer =
-        document.getElementById("relations-container");
-
-    const btnAddRelation =
-        document.getElementById("btn-add-relation");
-
-
-    /* =========================
-       CARREGAR PERSONAGENS
-    ========================= */
+    // =====================================
+    // CARREGAR NOMES DOS PERSONAGENS
+    // =====================================
 
     async function carregarPersonagens() {
+        try {
+            const snapshot = await getDocs(
+                collection(db, "personagens")
+            );
 
-    try {
+            personagensExistentes = [];
 
-        const snapshot = await getDocs(
-            collection(db, "personagens")
-        );
+            snapshot.forEach(documento => {
+                const personagem = documento.data();
 
-        personagensExistentes = [];
+                if (personagem.nome) {
+                    personagensExistentes.push(personagem.nome);
+                }
+            });
 
-        snapshot.forEach(documento => {
+            personagensExistentes.sort((a, b) =>
+                a.localeCompare(b, "pt-BR")
+            );
 
-            const personagem = documento.data();
+            console.log("Personagens encontrados:", personagensExistentes);
 
-            if (personagem.nome) {
-
-                personagensExistentes.push(
-                    personagem.nome
-                );
-
-            }
-
-        });
-
-        personagensExistentes.sort((a, b) =>
-            a.localeCompare(b, "pt-BR")
-        );
-
-        console.log(
-            "Personagens encontrados:",
-            personagensExistentes
-        );
-
-    } catch (erro) {
-
-        console.error(
-            "ERRO COMPLETO:"
-        );
-
-        console.error(erro);
-        console.error(erro.message);
-        console.error(erro.stack);
-
+        } catch (erro) {
+            console.error("Erro ao carregar nomes:", erro);
+        }
     }
 
-}
 
-    /* =========================
-       CRIAR LINHA DE VÍNCULO
-    ========================= */
+    // =====================================
+    // RELAÇÕES ENTRE PERSONAGENS
+    // =====================================
 
-    function criarLinhaVinculo() {
+    function criarLinhaVinculo(relacao = {}) {
+        if (!relationsContainer) return;
 
-        const row =
-            document.createElement("div");
-
-        row.className =
-            "relation-row";
-
+        const row = document.createElement("div");
+        row.className = "relation-row";
 
         let options = `
-            <option value="">
-                Personagem
-            </option>
+            <option value="">Personagem</option>
         `;
 
-
         personagensExistentes.forEach(nome => {
-
             options += `
                 <option value="${escaparHTML(nome)}">
                     ${escaparHTML(nome)}
                 </option>
             `;
-
         });
 
-
         row.innerHTML = `
-
             <select class="rel-target">
-
                 ${options}
-
             </select>
-
 
             <input
                 type="text"
@@ -241,426 +172,283 @@ document.addEventListener("DOMContentLoaded", async () => {
                 placeholder="Tipo de vínculo"
             >
 
-
             <button
                 type="button"
                 class="btn-remove-relation"
                 title="Remover"
             >
-
                 <i class="fa-solid fa-xmark"></i>
-
             </button>
-
         `;
 
+        const selectAlvo = row.querySelector(".rel-target");
+        const inputTipo = row.querySelector(".rel-type");
+        const btnRemover = row.querySelector(".btn-remove-relation");
 
-        row.querySelector(".rel-target")
-            .addEventListener(
-                "change",
-                atualizarPreview
-            );
+        if (relacao.alvo) {
+            selectAlvo.value = relacao.alvo;
+        }
 
+        if (relacao.tipo) {
+            inputTipo.value = relacao.tipo;
+        }
 
-        row.querySelector(".rel-type")
-            .addEventListener(
-                "input",
-                atualizarPreview
-            );
+        selectAlvo.addEventListener("change", atualizarPreview);
+        inputTipo.addEventListener("input", atualizarPreview);
 
-
-        row.querySelector(".btn-remove-relation")
-            .addEventListener(
-                "click",
-                () => {
-
-                    row.remove();
-
-                    atualizarPreview();
-
-                }
-            );
-
+        btnRemover.addEventListener("click", () => {
+            row.remove();
+            atualizarPreview();
+        });
 
         relationsContainer.appendChild(row);
-
     }
-
 
     if (btnAddRelation) {
-
-        btnAddRelation.addEventListener(
-            "click",
-            criarLinhaVinculo
-        );
-
+        btnAddRelation.addEventListener("click", () => {
+            criarLinhaVinculo();
+        });
     }
 
 
-    /* =========================
-       PREVIEW
-    ========================= */
+    // =====================================
+    // ATUALIZAR SEÇÕES DA PRÉVIA
+    // =====================================
 
-    function atualizarPreview() {
-
-        const nome =
-            inputName.value.trim();
-
-        const idade =
-            inputAge.value.trim();
-
-        const genero =
-            inputGender.value.trim();
-
-        const ocupacao =
-            inputOccupation.value.trim();
-
-        const resumo =
-            inputSummary.value.trim();
-
-        const personalidade =
-            inputPersonality.value.trim();
-
-        const historia =
-            inputBio.value.trim();
-
-        const curiosidades =
-            inputCuriosities.value.trim();
-
-
-        pvGalleryName.textContent =
-            nome || "Nome";
-
-
-        pvSheetName.textContent =
-            nome || "Nome";
-
-
-        pvSheetStats.innerHTML = "";
-
-
-        if (idade) {
-
-            pvSheetStats.innerHTML += `
-                <span class="sheet-stat">
-                    Idade: ${escaparHTML(idade)}
-                </span>
-            `;
-
-        }
-
-
-        if (genero) {
-
-            pvSheetStats.innerHTML += `
-                <span class="sheet-stat">
-                    ${escaparHTML(genero)}
-                </span>
-            `;
-
-        }
-
-
-        if (ocupacao) {
-
-            pvSheetStats.innerHTML += `
-                <span class="sheet-stat">
-                    ${escaparHTML(ocupacao)}
-                </span>
-            `;
-
-        }
-
-
-        atualizarSecao(
-            summarySection,
-            pvSummary,
-            resumo
-        );
-
-
-        atualizarSecao(
-            personalitySection,
-            pvPersonality,
-            personalidade
-        );
-
-
-        atualizarSecao(
-            historySection,
-            pvBio,
-            historia
-        );
-
-
-        atualizarSecao(
-            curiositiesSection,
-            pvCuriosities,
-            curiosidades
-        );
-
-
-        const cor =
-            inputColor.value || "#3A0B17";
-
-
-        const galleryPreview =
-            document.querySelector(".gallery-preview");
-
-
-        if (galleryPreview) {
-
-            galleryPreview.style.backgroundColor =
-                cor;
-
-        }
-
-
-        atualizarRelacoes();
-
-    }
-
-
-    function atualizarSecao(
-        section,
-        elemento,
-        valor
-    ) {
-
+    function atualizarSecao(section, elemento, valor) {
         if (!section || !elemento) return;
 
-
         if (valor) {
-
             section.style.display = "block";
-
             elemento.textContent = valor;
-
         } else {
-
             section.style.display = "none";
-
+            elemento.textContent = "";
         }
-
     }
 
 
-    /* =========================
-       PREVIEW RELAÇÕES
-    ========================= */
+    // =====================================
+    // PRÉVIA DAS RELAÇÕES
+    // =====================================
 
     function atualizarRelacoes() {
+        if (!relationsSection || !pvRelationsList) return;
 
-        const rows =
-            document.querySelectorAll(
-                ".relation-row"
-            );
-
-
+        const rows = document.querySelectorAll(".relation-row");
         const relacoes = [];
 
-
         rows.forEach(row => {
-
-            const alvo =
-                row.querySelector(
-                    ".rel-target"
-                ).value;
-
-            const tipo =
-                row.querySelector(
-                    ".rel-type"
-                ).value.trim();
-
+            const alvo = row.querySelector(".rel-target")?.value || "";
+            const tipo = row.querySelector(".rel-type")?.value.trim() || "";
 
             if (alvo) {
-
                 relacoes.push({
                     alvo,
                     tipo: tipo || "Vínculo"
                 });
-
             }
-
         });
 
-
         if (relacoes.length === 0) {
-
-            relationsSection.style.display =
-                "none";
-
-            pvRelationsList.innerHTML =
-                "";
-
+            relationsSection.style.display = "none";
+            pvRelationsList.innerHTML = "";
             return;
-
         }
 
+        relationsSection.style.display = "block";
 
-        relationsSection.style.display =
-            "block";
-
-
-        pvRelationsList.innerHTML =
-            relacoes.map(relacao => `
-
-                <div class="preview-relation">
-
-                    <strong>
-                        ${escaparHTML(relacao.tipo)}
-                    </strong>
-
-                    — ${escaparHTML(relacao.alvo)}
-
-                </div>
-
-            `).join("");
-
+        pvRelationsList.innerHTML = relacoes.map(relacao => `
+            <div class="preview-relation">
+                <strong>${escaparHTML(relacao.tipo)}</strong>
+                — ${escaparHTML(relacao.alvo)}
+            </div>
+        `).join("");
     }
 
 
-    /* =========================
-       IMAGEM
-    ========================= */
+    // =====================================
+    // ATUALIZAR PRÉVIA COMPLETA
+    // =====================================
 
-    inputFile.addEventListener(
-        "change",
-        event => {
+    function atualizarPreview() {
+        const nome = inputName?.value.trim() || "";
+        const idade = inputAge?.value.trim() || "";
+        const genero = inputGender?.value.trim() || "";
+        const ocupacao = inputOccupation?.value.trim() || "";
 
-            const file =
-                event.target.files[0];
+        const resumo = inputSummary?.value.trim() || "";
+        const personalidade = inputPersonality?.value.trim() || "";
+        const historia = inputBio?.value.trim() || "";
+        const curiosidades = inputCuriosities?.value.trim() || "";
 
+        if (pvGalleryName) {
+            pvGalleryName.textContent = nome || "Nome";
+        }
+
+        if (pvSheetName) {
+            pvSheetName.textContent = nome || "Nome";
+        }
+
+        if (pvSheetStats) {
+            pvSheetStats.innerHTML = "";
+
+            if (idade) {
+                pvSheetStats.innerHTML += `
+                    <span class="sheet-stat">
+                        Idade: ${escaparHTML(idade)}
+                    </span>
+                `;
+            }
+
+            if (genero) {
+                pvSheetStats.innerHTML += `
+                    <span class="sheet-stat">
+                        ${escaparHTML(genero)}
+                    </span>
+                `;
+            }
+
+            if (ocupacao) {
+                pvSheetStats.innerHTML += `
+                    <span class="sheet-stat">
+                        ${escaparHTML(ocupacao)}
+                    </span>
+                `;
+            }
+        }
+
+        atualizarSecao(summarySection, pvSummary, resumo);
+        atualizarSecao(personalitySection, pvPersonality, personalidade);
+        atualizarSecao(historySection, pvBio, historia);
+        atualizarSecao(curiositiesSection, pvCuriosities, curiosidades);
+
+        // Atualiza o tema visual da prévia
+        const temaSelecionado = inputTheme?.value || "floresta";
+
+        if (sheetPreview) {
+            sheetPreview.dataset.theme = temaSelecionado;
+        }
+
+        // Atualiza a cor do card
+        const cor = inputColor?.value || "#3A0B17";
+        const galleryPreview = document.querySelector(".gallery-preview");
+
+        if (galleryPreview) {
+            galleryPreview.style.backgroundColor = cor;
+        }
+
+        atualizarRelacoes();
+    }
+    
+        // =====================================
+    // PRÉVIA DA IMAGEM
+    // =====================================
+
+    function mostrarImagemPreview(imagem) {
+        if (!imagem) return;
+
+        if (pvGalleryImg) {
+            pvGalleryImg.src = imagem;
+            pvGalleryImg.style.display = "block";
+        }
+
+        if (pvNoImage) {
+            pvNoImage.style.display = "none";
+        }
+
+        if (pvSheetImg) {
+            pvSheetImg.src = imagem;
+            pvSheetImg.style.display = "block";
+        }
+
+        if (pvSheetNoImage) {
+            pvSheetNoImage.style.display = "none";
+        }
+    }
+
+
+    // =====================================
+    // SELEÇÃO E COMPRESSÃO DA IMAGEM
+    // =====================================
+
+    if (inputFile) {
+        inputFile.addEventListener("change", event => {
+            const file = event.target.files?.[0];
 
             if (!file) return;
 
+            if (!file.type.startsWith("image/")) {
+                alert("Selecione um arquivo de imagem.");
+                inputFile.value = "";
+                return;
+            }
 
-            const reader =
-                new FileReader();
-
+            const reader = new FileReader();
 
             reader.readAsDataURL(file);
 
+            reader.onload = evento => {
+                const img = new Image();
 
-            reader.onload = event => {
-
-                const img =
-                    new Image();
-
-
-                img.src =
-                    event.target.result;
-
+                img.src = evento.target.result;
 
                 img.onload = () => {
-
-                    const canvas =
-                        document.createElement(
-                            "canvas"
-                        );
-
-
+                    const canvas = document.createElement("canvas");
                     const MAX_WIDTH = 500;
 
-
-                    let width =
-                        img.width;
-
-                    let height =
-                        img.height;
-
+                    let width = img.width;
+                    let height = img.height;
 
                     if (width > MAX_WIDTH) {
-
-                        const escala =
-                            MAX_WIDTH / width;
-
-
-                        width =
-                            MAX_WIDTH;
-
-
-                        height =
-                            height * escala;
-
+                        const escala = MAX_WIDTH / width;
+                        width = MAX_WIDTH;
+                        height = height * escala;
                     }
 
+                    canvas.width = width;
+                    canvas.height = height;
 
-                    canvas.width =
-                        width;
+                    const ctx = canvas.getContext("2d");
 
-                    canvas.height =
-                        height;
+                    ctx.drawImage(img, 0, 0, width, height);
 
-
-                    const ctx =
-                        canvas.getContext("2d");
-
-
-                    ctx.drawImage(
-                        img,
-                        0,
-                        0,
-                        width,
-                        height
+                    base64ImageComprimida = canvas.toDataURL(
+                        "image/jpeg",
+                        0.70
                     );
 
+                    mostrarImagemPreview(base64ImageComprimida);
 
-                    base64ImageComprimida =
-                        canvas.toDataURL(
-                            "image/jpeg",
-                            0.70
-                        );
+                    const sizeKB = Math.round(
+                        (base64ImageComprimida.length * 0.75) / 1024
+                    );
 
+                    const sizeInfo = document.getElementById("file-size-info");
 
-                    pvGalleryImg.src =
-                        base64ImageComprimida;
-
-                    pvGalleryImg.style.display =
-                        "block";
-
-                    pvNoImage.style.display =
-                        "none";
-
-
-                    pvSheetImg.src =
-                        base64ImageComprimida;
-
-                    pvSheetImg.style.display =
-                        "block";
-
-                    pvSheetNoImage.style.display =
-                        "none";
-
-
-                    const sizeKB =
-                        Math.round(
-                            (
-                                base64ImageComprimida.length *
-                                0.75
-                            ) / 1024
-                        );
-
-
-                    document.getElementById(
-                        "file-size-info"
-                    ).textContent =
-                        `Imagem compactada: aproximadamente ${sizeKB} KB`;
-
+                    if (sizeInfo) {
+                        sizeInfo.textContent =
+                            `Imagem compactada: aproximadamente ${sizeKB} KB`;
+                    }
                 };
 
+                img.onerror = () => {
+                    alert("Não foi possível carregar essa imagem.");
+                };
             };
 
-        }
-    );
+            reader.onerror = () => {
+                alert("Não foi possível ler o arquivo selecionado.");
+            };
+        });
+    }
 
 
-    /* =========================
-       CAMPOS → PREVIEW
-    ========================= */
+    // =====================================
+    // CAMPOS → PRÉVIA
+    // =====================================
 
     [
-
         inputName,
         inputAge,
         inputGender,
@@ -669,723 +457,427 @@ document.addEventListener("DOMContentLoaded", async () => {
         inputPersonality,
         inputBio,
         inputCuriosities,
-        inputColor
-
-    ].forEach(campo => {
-
-        campo.addEventListener(
-            "input",
-            atualizarPreview
-        );
-
+        inputColor,
+        inputTheme
+    ].filter(Boolean).forEach(campo => {
+        campo.addEventListener("input", atualizarPreview);
+        campo.addEventListener("change", atualizarPreview);
     });
 
 
-    /* =========================
-       COR
-    ========================= */
+    // =====================================
+    // MOSTRAR VALOR DA COR
+    // =====================================
 
-    inputColor.addEventListener(
-        "input",
-        () => {
+    if (inputColor) {
+        inputColor.addEventListener("input", () => {
+            const colorValue = document.getElementById("color-value");
 
-            document.getElementById(
-                "color-value"
-            ).textContent =
-                inputColor.value.toUpperCase();
-
-        }
-    );
-    
-        /* =========================
-       SALVAR
-    ========================= */
-
-    const form =
-        document.getElementById(
-            "char-form"
-        );
-
-
-    form.addEventListener(
-        "submit",
-        async event => {
-
-            event.preventDefault();
-
-
-            const relacoes = [];
-
-
-            document
-                .querySelectorAll(".relation-row")
-                .forEach(row => {
-
-                    const alvo =
-                        row.querySelector(
-                            ".rel-target"
-                        ).value;
-
-
-                    const tipo =
-                        row.querySelector(
-                            ".rel-type"
-                        ).value.trim();
-
-
-                    if (alvo) {
-
-                        relacoes.push({
-                            alvo,
-                            tipo: tipo || "Vínculo"
-                        });
-
-                    }
-
-                });
-
-
-            const personagem = {
-
-                nome:
-                    inputName.value.trim(),
-
-                idade:
-                    inputAge.value.trim(),
-
-                genero:
-                    inputGender.value.trim(),
-
-                ocupacao:
-                    inputOccupation.value.trim(),
-
-                resumo:
-                    inputSummary.value.trim(),
-
-                personalidade:
-                    inputPersonality.value.trim(),
-
-                historia:
-                    inputBio.value.trim(),
-
-                curiosidades:
-                    inputCuriosities.value.trim(),
-
-                imagemBase64:
-                    base64ImageComprimida,
-
-                corCard:
-                    inputColor.value,
-
-                relacoes,
-
-                criadoEm:
-                    new Date().toISOString()
-
-            };
-
-
-            try {
-
-                console.log(
-                    "Tentando salvar...",
-                    personagem
-                );
-
-
-                if (personagemEditandoId) {
-                    
-                    console.log("ID EDITANDO:");
-console.log(personagemEditandoId);
-
-console.log("PERSONAGEM:");
-console.log(personagem);
-
-    await updateDoc(
-        doc(
-            db,
-            "personagens",
-            personagemEditandoId
-        
-        ),
-        personagem
-    );
-
-    console.log("Personagem atualizado!");
-
-} else {
-
-    const docRef = await addDoc(
-        collection(db, "personagens"),
-        personagem
-    );
-
-    console.log(
-        "Salvo com ID:",
-        docRef.id
-    );
-
-}
-                alert(
-                    `Personagem "${personagem.nome}" salvo com sucesso!`
-                );
-
-
-                /*
-                   Recarrega os nomes dos
-                   personagens para os vínculos.
-                */
-
-                await carregarPersonagens();
-
-
-                /*
-                   Recarrega a lista de
-                   personagens cadastrados.
-                */
-
-                await carregarListaPersonagens();
-
-
-            } catch (erro) {
-
-                console.error(
-                    "Erro ao salvar:",
-                    erro
-                );
-
-
-                alert(
-                    "Erro ao salvar personagem."
-                );
-
-
-                return;
-
+            if (colorValue) {
+                colorValue.textContent = inputColor.value.toUpperCase();
             }
+        });
+    }
 
 
-            /* =========================
-               LIMPAR FORMULÁRIO
-            ========================= */
+    // =====================================
+    // COLETAR RELAÇÕES
+    // =====================================
 
-            form.reset();
+    function coletarRelacoes() {
+        const relacoes = [];
 
+        document.querySelectorAll(".relation-row").forEach(row => {
+            const alvo = row.querySelector(".rel-target")?.value || "";
+            const tipo = row.querySelector(".rel-type")?.value.trim() || "";
 
-            base64ImageComprimida =
-                "";
+            if (alvo) {
+                relacoes.push({
+                    alvo,
+                    tipo: tipo || "Vínculo"
+                });
+            }
+        });
 
-
-            relationsContainer.innerHTML =
-                "";
-
-
-            criarLinhaVinculo();
-
-
-            pvGalleryImg.src =
-                "";
-
-            pvGalleryImg.style.display =
-                "none";
+        return relacoes;
+    }
 
 
-            pvNoImage.style.display =
-                "flex";
+    // =====================================
+    // LIMPAR FORMULÁRIO
+    // =====================================
 
+    function limparFormulario() {
+        form.reset();
 
-            pvSheetImg.src =
-                "";
+        personagemEditandoId = null;
+        base64ImageComprimida = "";
 
-            pvSheetImg.style.display =
-                "none";
-
-
-            pvSheetNoImage.style.display =
-                "flex";
-
-
-            document.getElementById(
-                "file-size-info"
-            ).textContent =
-                "";
-
-
-            document.getElementById(
-                "color-value"
-            ).textContent =
-                "#3A0B17";
-
-
-            atualizarPreview();
-
+        if (inputTheme) {
+            inputTheme.value = "floresta";
         }
-    );
+
+        if (inputColor) {
+            inputColor.value = "#3A0B17";
+        }
+
+        if (relationsContainer) {
+            relationsContainer.innerHTML = "";
+        }
+
+        if (pvGalleryImg) {
+            pvGalleryImg.src = "";
+            pvGalleryImg.style.display = "none";
+        }
+
+        if (pvSheetImg) {
+            pvSheetImg.src = "";
+            pvSheetImg.style.display = "none";
+        }
+
+        if (pvNoImage) {
+            pvNoImage.style.display = "block";
+        }
+
+        if (pvSheetNoImage) {
+            pvSheetNoImage.style.display = "block";
+        }
+
+        const sizeInfo = document.getElementById("file-size-info");
+
+        if (sizeInfo) {
+            sizeInfo.textContent = "";
+        }
+
+        const colorValue = document.getElementById("color-value");
+
+        if (colorValue) {
+            colorValue.textContent = inputColor?.value.toUpperCase() || "#3A0B17";
+        }
+
+        const submitButton = form.querySelector('[type="submit"]');
+
+        if (submitButton) {
+            submitButton.textContent = "Salvar personagem";
+        }
+
+        atualizarPreview();
+    }
 
 
-    /* =========================
-       LISTA DE CADASTRADOS
-    ========================= */
+    // =====================================
+    // SALVAR PERSONAGEM
+    // =====================================
 
- async function carregarListaPersonagens() {
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
 
-    const lista =
-        document.getElementById("characters-list");
+        const nome = inputName?.value.trim() || "";
 
-    if (!lista) return;
-
-
-    try {
-
-        const snapshot =
-            await getDocs(
-                collection(db, "personagens")
-            );
-
-
-        if (snapshot.empty) {
-
-            lista.innerHTML = `
-                <div class="lista-vazia">
-                    <i class="fa-regular fa-face-smile"></i>
-
-                    <p>
-                        Nenhum personagem cadastrado ainda.
-                    </p>
-                </div>
-            `;
-
+        if (!nome) {
+            alert("Informe o nome do personagem.");
+            inputName?.focus();
             return;
         }
 
+        const personagem = {
+            nome,
+            idade: inputAge?.value.trim() || "",
+            genero: inputGender?.value.trim() || "",
+            ocupacao: inputOccupation?.value.trim() || "",
 
-        const personagens = [];
+            resumo: inputSummary?.value.trim() || "",
+            personalidade: inputPersonality?.value.trim() || "",
+            historia: inputBio?.value.trim() || "",
+            curiosidades: inputCuriosities?.value.trim() || "",
 
+            corCard: inputColor?.value || "#3A0B17",
 
-        snapshot.forEach(documento => {
+            // Tema visual individual da ficha
+            temaFicha: inputTheme?.value || "floresta",
 
-            personagens.push({
-                id: documento.id,
-                ...documento.data()
+            relacoes: coletarRelacoes(),
+
+            atualizadoEm: new Date().toISOString()
+        };
+
+        if (base64ImageComprimida) {
+            personagem.imagemBase64 = base64ImageComprimida;
+        }
+
+        const submitButton = form.querySelector('[type="submit"]');
+
+        try {
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.textContent = "Salvando...";
+            }
+
+            if (personagemEditandoId) {
+                await updateDoc(
+                    doc(db, "personagens", personagemEditandoId),
+                    personagem
+                );
+
+                alert("Personagem atualizado com sucesso!");
+
+            } else {
+                personagem.criadoEm = new Date().toISOString();
+
+                const docRef = await addDoc(
+                    collection(db, "personagens"),
+                    personagem
+                );
+
+                console.log("Personagem criado:", docRef.id);
+
+                alert("Personagem cadastrado com sucesso!");
+            }
+
+            limparFormulario();
+            await carregarPersonagens();
+            await carregarListaPersonagens();
+
+        } catch (erro) {
+            console.error("Erro ao salvar personagem:", erro);
+            alert("Não foi possível salvar o personagem. Confira o console.");
+
+        } finally {
+            if (submitButton) {
+                submitButton.disabled = false;
+                submitButton.textContent = personagemEditandoId
+                    ? "Salvar alterações"
+                    : "Salvar personagem";
+            }
+        }
+    });
+    
+    
+        // =====================================
+    // CARREGAR LISTA DE PERSONAGENS
+    // =====================================
+
+    async function carregarListaPersonagens() {
+        const lista = document.getElementById("characters-list");
+        if (!lista) return;
+
+        try {
+            lista.innerHTML = "<p>Carregando personagens...</p>";
+
+            const snapshot = await getDocs(
+                collection(db, "personagens")
+            );
+
+            personagensCompletos = [];
+
+            snapshot.forEach(documento => {
+                personagensCompletos.push({
+                    id: documento.id,
+                    ...documento.data()
+                });
             });
 
-        });
+            if (personagensCompletos.length === 0) {
+                lista.innerHTML = "<p>Nenhum personagem cadastrado.</p>";
+                return;
+            }
 
-
-        personagens.sort((a, b) =>
-            (a.nome || "").localeCompare(
-                b.nome || "",
-                "pt-BR"
-            )
-        );
-        
-        personagensCompletos = personagens;
-
-
-        lista.innerHTML =
-            personagens.map(personagem => {
-
-                const imagem =
-                    personagem.imagemBase64
-                        ? `
-                            <img
-                                src="${personagem.imagemBase64}"
-                                alt="${escaparHTML(
-                                    personagem.nome || "Personagem"
-                                )}"
-                                class="personagem-lista-img"
-                            >
-                        `
-                        : `
-                            <div class="personagem-lista-sem-img">
-                                <i class="fa-regular fa-image"></i>
-                            </div>
-                        `;
-
-
-                const detalhes = [
-                    personagem.idade,
-                    personagem.ocupacao
-                ]
-                .filter(Boolean)
-                .join(" • ");
-
+            lista.innerHTML = personagensCompletos.map(personagem => {
+                const nome = escaparHTML(personagem.nome || "Sem nome");
+                const imagem = personagem.imagemBase64 || "";
 
                 return `
+                    <div class="character-item" data-id="${personagem.id}">
+                        ${
+                            imagem
+                                ? `<img src="${imagem}" alt="${nome}">`
+                                : ""
+                        }
 
-                    <div class="item">
-
-                        <div class="item-imagem">
-                            ${imagem}
+                        <div class="character-item-info">
+                            <h3>${nome}</h3>
                         </div>
 
-
-                        <div class="item-info">
-
-                            <strong>
-                                ${escaparHTML(
-                                    personagem.nome ||
-                                    "Sem nome"
-                                )}
-                            </strong>
-
-
-                            <span>
-                                ${
-                                    detalhes
-                                    ? escaparHTML(detalhes)
-                                    : "Sem informações adicionais"
-                                }
-                            </span>
-
-                        </div>
-
-
-                        <div class="item-botoes">
-
-                            <a
-                                href="ficha.html?id=${personagem.id}"
-                                class="btn-acao btn-ver"
-                                title="Ver personagem"
-                            >
-                                <i class="fa-solid fa-eye"></i>
-                            </a>
-                            
-                            
+                        <div class="character-item-actions">
                             <button
-    class="btn-acao btn-editar"
-    data-id="${personagem.id}"
->
-    <i class="fa-solid fa-pen"></i>
-</button>
-                            
-
+                                type="button"
+                                class="btn-editar"
+                                data-id="${personagem.id}"
+                            >
+                                Editar
+                            </button>
 
                             <button
                                 type="button"
-                                class="btn-acao btn-excluir"
+                                class="btn-excluir"
                                 data-id="${personagem.id}"
-                                title="Excluir personagem"
                             >
-                                <i class="fa-solid fa-trash"></i>
+                                Excluir
                             </button>
-
                         </div>
-
                     </div>
-
                 `;
-
             }).join("");
-            
-            
-               document
-    .querySelectorAll(".btn-editar")
-    .forEach(botao => {
 
-        botao.addEventListener("click", () => {
-
-            const id =
-                botao.dataset.id;
-
-            editarPersonagem(id);
-
-        });
-
-    });
-
-
-
-        /* =========================
-           BOTÕES DE EXCLUIR
-        ========================= */
-
-        document
-            .querySelectorAll(".btn-excluir")
-            .forEach(botao => {
-
-                botao.addEventListener(
-                    "click",
-                    async () => {
-
-                        const id =
-                            botao.dataset.id;
-
-
-                        const item =
-                            botao.closest(".item");
-
-
-                        const nome =
-                            item?.querySelector(
-                                ".item-info strong"
-                            )?.textContent ||
-                            "este personagem";
-
-
-                        const confirmar =
-                            confirm(
-                                `Tem certeza que deseja excluir "${nome}"?`
-                            );
-
-
-                        if (!confirmar) return;
-
-
-                        try {
-
-                            await deleteDoc(
-                                doc(
-                                    db,
-                                    "personagens",
-                                    id
-                                )
-                            );
-
-
-                            alert(
-                                "Personagem excluído com sucesso!"
-                            );
-                            
-                            
-                         
-
-                            /*
-                             * Atualiza os nomes
-                             * disponíveis nos vínculos.
-                             */
-
-                            await carregarPersonagens();
-
-
-                            /*
-                             * Atualiza a lista
-                             * de cadastrados.
-                             */
-
-                            await carregarListaPersonagens();
-
-
-                        } catch (erro) {
-
-                            console.error(
-                                "Erro ao excluir:",
-                                erro
-                            );
-
-
-                            alert(
-                                "Não foi possível excluir o personagem."
-                            );
-
-                        }
-
-                    }
-                );
-
+            lista.querySelectorAll(".btn-editar").forEach(botao => {
+                botao.addEventListener("click", () => {
+                    editarPersonagem(botao.dataset.id);
+                });
             });
 
+            lista.querySelectorAll(".btn-excluir").forEach(botao => {
+                botao.addEventListener("click", () => {
+                    excluirPersonagem(botao.dataset.id);
+                });
+            });
 
-    } catch (erro) {
+        } catch (erro) {
+            console.error("Erro ao carregar lista:", erro);
+            lista.innerHTML = "<p>Erro ao carregar personagens.</p>";
+        }
+    }
 
-        console.error(
-            "Erro ao carregar personagens cadastrados:",
-            erro
+
+    // =====================================
+    // EDITAR PERSONAGEM
+    // =====================================
+
+    async function editarPersonagem(id) {
+        try {
+            const personagem = personagensCompletos.find(
+                item => item.id === id
+            );
+
+            if (!personagem) {
+                alert("Personagem não encontrado.");
+                return;
+            }
+
+            personagemEditandoId = id;
+            base64ImageComprimida = personagem.imagemBase64 || "";
+
+            inputName.value = personagem.nome || "";
+            inputAge.value = personagem.idade || "";
+            inputGender.value = personagem.genero || "";
+            inputOccupation.value = personagem.ocupacao || "";
+
+            inputSummary.value = personagem.resumo || "";
+            inputPersonality.value = personagem.personalidade || "";
+            inputBio.value = personagem.historia || "";
+            inputCuriosities.value = personagem.curiosidades || "";
+
+            if (inputColor) {
+                inputColor.value = personagem.corCard || "#3A0B17";
+            }
+
+            // Personagens antigos, sem temaFicha, recebem Floresta.
+            if (inputTheme) {
+                const temasPermitidos = [
+                    "floresta",
+                    "fadas",
+                    "sombrio",
+                    "celestial"
+                ];
+
+                inputTheme.value = temasPermitidos.includes(personagem.temaFicha)
+                    ? personagem.temaFicha
+                    : "floresta";
+            }
+
+            if (personagem.imagemBase64) {
+                mostrarImagemPreview(personagem.imagemBase64);
+            }
+
+            if (relationsContainer) {
+                relationsContainer.innerHTML = "";
+
+                if (Array.isArray(personagem.relacoes)) {
+                    personagem.relacoes.forEach(relacao => {
+                        criarLinhaVinculo(relacao);
+                    });
+                }
+            }
+
+            const colorValue = document.getElementById("color-value");
+
+            if (colorValue && inputColor) {
+                colorValue.textContent = inputColor.value.toUpperCase();
+            }
+
+            const submitButton = form.querySelector('[type="submit"]');
+
+            if (submitButton) {
+                submitButton.textContent = "Salvar alterações";
+            }
+
+            atualizarPreview();
+
+            form.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        } catch (erro) {
+            console.error("Erro ao editar personagem:", erro);
+            alert("Não foi possível abrir esse personagem para edição.");
+        }
+    }
+
+
+    // =====================================
+    // EXCLUIR PERSONAGEM
+    // =====================================
+
+    async function excluirPersonagem(id) {
+        const confirmar = confirm(
+            "Tem certeza de que deseja excluir este personagem?"
         );
 
+        if (!confirmar) return;
 
-        lista.innerHTML = `
-            <div class="lista-vazia">
+        try {
+            await deleteDoc(
+                doc(db, "personagens", id)
+            );
 
-                <i class="fa-solid fa-triangle-exclamation"></i>
+            alert("Personagem excluído com sucesso!");
 
-                <p>
-                    Não foi possível carregar os personagens.
-                </p>
+            if (personagemEditandoId === id) {
+                limparFormulario();
+            }
 
-            </div>
-        `;
+            await carregarPersonagens();
+            await carregarListaPersonagens();
 
+        } catch (erro) {
+            console.error("Erro ao excluir personagem:", erro);
+            alert("Não foi possível excluir o personagem.");
+        }
     }
 
-}
 
+    // =====================================
+    // BOTÃO CANCELAR E NOVO CADASTRO
+    // =====================================
 
-/* =========================
-   ESCAPAR HTML
-========================= */
+    const btnCancelar = document.getElementById("btn-cancelar");
 
-function escaparHTML(texto) {
-
-    return String(texto)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-
-}
-
-
-/* =========================
-   INICIALIZAÇÃO
-========================= */
-
-await carregarPersonagens();
-
-criarLinhaVinculo();
-
-await carregarListaPersonagens();
-
-atualizarPreview();
-
-
-    /* =========================
-       SEGURANÇA
-    ========================= */
-
-    function escaparHTML(texto) {
-
-        return String(texto || "")
-
-            .replace(/&/g, "&amp;")
-
-            .replace(/</g, "&lt;")
-
-            .replace(/>/g, "&gt;")
-
-            .replace(/"/g, "&quot;")
-
-            .replace(/'/g, "&#039;");
-
-    }
-    
-    
-    /*Função editar personagem*/
-    
-    function editarPersonagem(id) {
-        
-    personagemEditandoId = id;
-    
-
-
-console.log("FUNÇÃO EDITAR CHAMADA");
-
-    const personagem =
-        personagensCompletos.find(
-            p => p.id === id
-        );
-
-    if (!personagem) return;
-
-    personagemEditandoId = id;
-
-    inputName.value =
-        personagem.nome || "";
-
-    inputAge.value =
-        personagem.idade || "";
-
-    inputGender.value =
-        personagem.genero || "";
-
-    inputOccupation.value =
-        personagem.ocupacao || "";
-
-    inputSummary.value =
-        personagem.resumo || "";
-
-    inputPersonality.value =
-        personagem.personalidade || "";
-
-    inputBio.value =
-        personagem.historia || "";
-
-    inputCuriosities.value =
-        personagem.curiosidades || "";
-
-    inputColor.value =
-        personagem.corCard || "#3A0B17";
-
-    base64ImageComprimida =
-        personagem.imagemBase64 || "";
-        
-        if (personagem.imagemBase64) {
-
-        pvGalleryImg.src =
-            personagem.imagemBase64;
-
-        pvGalleryImg.style.display =
-            "block";
-
-        pvNoImage.style.display =
-            "none";
-
-        pvSheetImg.src =
-            personagem.imagemBase64;
-
-        pvSheetImg.style.display =
-            "block";
-
-        pvSheetNoImage.style.display =
-            "none";
-
-    }
-        relationsContainer.innerHTML = "";
-        
-            if (
-        personagem.relacoes &&
-        personagem.relacoes.length
-    ) {
-
-        personagem.relacoes.forEach(relacao => {
-
-            criarLinhaVinculo();
-
-            const ultimaLinha =
-                relationsContainer.lastElementChild;
-
-            ultimaLinha.querySelector(
-                ".rel-target"
-            ).value = relacao.alvo;
-
-            ultimaLinha.querySelector(
-                ".rel-type"
-            ).value = relacao.tipo;
-
+    if (btnCancelar) {
+        btnCancelar.addEventListener("click", () => {
+            limparFormulario();
         });
-
-    } else {
-
-        criarLinhaVinculo();
-
     }
-    
-        atualizarPreview();
-
-    form.scrollIntoView({
-        behavior: "smooth"
-    });
-
-    document.querySelector(".btn-save")
-        .textContent =
-        "Atualizar Personagem";
-}
 
 
-    
-
-
-    /* =========================
-       INICIAR
-    ========================= */
+    // =====================================
+    // INICIALIZAÇÃO
+    // =====================================
 
     await carregarPersonagens();
-
-    criarLinhaVinculo();
-
     await carregarListaPersonagens();
 
     atualizarPreview();
+
+    console.log("✅ ADDPERS.JS carregado completamente");
 
 });

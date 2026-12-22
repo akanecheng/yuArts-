@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#283522">
+  <title>Personagens | GForcArt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="personagens-1.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="logo" href="index.html"><span class="logo-mark">✧</span> GForcArt</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <div class="nav-drawer" id="navDrawer">
+      <a href="index(3).html">Início</a>
+      <a class="active" href="personagens-1.css">Personagens</a>
+      <a href="artes.html">Desenhos</a>
+      <a href="configuracoes.html" id="adminLink" hidden>Configurações</a>
+    </div>
+  </nav>
+
+  <header class="character-hero">
+    <div class="hero-image" aria-hidden="true"></div>
+    <div class="hero-content">
+      <span class="eyebrow">O arquivo dos mundos</span>
+      <h1>Personagens</h1>
+      <p>Conheça aqueles que habitam histórias, reinos e mundos além da imaginação.</p>
+      <a class="discover-link" href="#catalogo">Explorar arquivo <span>↓</span></a>
+    </div>
+    <span class="hero-sigil" aria-hidden="true">✧</span>
+  </header>
+
+  <main class="container" id="catalogo">
+    <section class="catalog-intro">
+      <div class="intro-ornament">✧</div>
+      <p class="eyebrow">Crônicas & lendas</p>
+      <h2>Encontre sua próxima história</h2>
+      <p class="intro-copy">Cada personagem guarda uma história. Escolha um nome, siga uma pista e descubra.</p>
+    </section>
+
+    <div class="catalog-layout">
+      <aside class="archive-note">
+        <span class="note-symbol">❧</span>
+        <p class="eyebrow">Nota do arquivo</p>
+        <p>“Toda grande jornada começa com alguém que ainda não conhece o próprio destino.”</p>
+        <span class="note-line"></span>
+        <small>Registro dos mundos</small>
+      </aside>
+
+      <section class="character-catalog" aria-label="Catálogo de personagens">
+        <div class="catalog-toolbar">
+          <div>
+            <span class="eyebrow">Biblioteca de personagens</span>
+            <h3>Os habitantes</h3>
+          </div>
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" id="searchInput" placeholder="Buscar personagem..." autocomplete="off">
+          </label>
+        </div>
+        <div class="catalog-rule"><span>✧</span></div>
+        <div class="cards-grid" id="cardsGrid">
+          <div class="loading-state">Consultando os registros...</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span class="footer-sigil">✧</span>
+    <p>GForcArt <span>·</span> Um universo de histórias e criação</p>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navDrawer = document.getElementById('navDrawer');
+    menuToggle?.addEventListener('click', () => {
+      const opened = navDrawer.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(opened));
+    });
+  </script>
+  <script type="module" src="auth-navbar.js"></script>
+  <script type="module" src="personagens.js"></script>
+</body>
+</html>

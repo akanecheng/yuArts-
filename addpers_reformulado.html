@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gerenciar Personagens - yuArts</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    >
+ <link rel="stylesheet" href="addpers_reformulado(1).css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        <i class="fa-solid fa-paint-brush"></i>
+        <span>yuArts</span>
+    </div>
+
+    <button class="menu-toggle" id="menuToggle">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="nav-drawer" id="navDrawer">
+        <ul>
+            <li>
+                <a href="index(3).html">
+                    <i class="fa-solid fa-house"></i>
+                    Início
+                </a>
+            </li>
+
+            <li>
+                <a href="personagens-1.html">
+                    <i class="fa-solid fa-users"></i>
+                    Personagens
+                </a>
+            </li>
+
+            <li>
+                <a href="artes.html">
+                    <i class="fa-solid fa-image"></i>
+                    Desenhos
+                </a>
+            </li>
+
+            <li>
+                <a href="configuracoes-personagens.html" class="active">
+                    <i class="fa-solid fa-gear"></i>
+                    Configurações
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+</header>
+
+
+<main class="container">
+
+    <h1 class="page-title">
+        <i class="fa-solid fa-users-gear"></i>
+        GERENCIAR PERSONAGENS
+    </h1>
+
+    <p class="page-intro">Organize os detalhes, a história e os vínculos de cada habitante do seu universo.</p>
+
+    <!-- ============================= -->
+    <!-- FORMULÁRIO -->
+    <!-- ============================= -->
+
+    <form id="char-form">
+
+        <!-- INFORMAÇÕES BÁSICAS -->
+
+        <section class="admin-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-number">01</span>
+
+                    <div>
+                        <h2>Informações básicas</h2>
+                        <p>Identificação principal do personagem.</p>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="campo campo-full">
+                    <label for="char-name">
+                        Nome <span class="obrigatorio">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="char-name"
+                        placeholder="Ex: Nina"
+                        required
+                    >
+                </div>
+
+
+                <div class="campo">
+                    <label for="char-age">Idade</label>
+
+                    <input
+                        type="text"
+                        id="char-age"
+                        placeholder="Ex: 24 anos"
+                    >
+                </div>
+
+
+                <div class="campo">
+                    <label for="char-gender">Gênero</label>
+
+                    <input
+                        type="text"
+                        id="char-gender"
+                        placeholder="Ex: Feminino"
+                    >
+                </div>
+
+
+                <div class="campo campo-full">
+                    <label for="char-occupation">Ocupação</label>
+
+                    <input
+                        type="text"
+                        id="char-occupation"
+                        placeholder="Ex: Veterinária"
+                    >
+                </div>
+
+
+                <div class="campo campo-full">
+
+                    <label for="char-image-file">
+                        Foto do personagem
+                    </label>
+
+                    <div class="file-area">
+
+                        <input
+                            type="file"
+                            id="char-image-file"
+                            accept="image/*"
+                        >
+
+                        <i class="fa-solid fa-image"></i>
+
+                        <span>
+                            Escolher imagem da galeria do celular
+                        </span>
+
+                    </div>
+
+                    <small id="file-size-info"></small>
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="char-card-color">
+                        Cor do card
+                    </label>
+
+                    <div class="color-wrapper">
+
+                        <input
+                            type="color"
+                            id="char-card-color"
+                            value="#3A0B17"
+                        >
+
+                        <span id="color-value">#3A0B17</span>
+
+                    </div>
+
+                </div>
+            
+<div class="campo campo-full tema-campo">
+    <label for="char-sheet-theme">Tema visual da ficha</label>
+
+    <select id="char-sheet-theme">
+        <option value="floresta"> Floresta</option>
+        <option value="fadas">Roxo</option>
+        <option value="sombrio">Vinho</option>
+        <option value="celestial"> Celestial</option>
+        <option value="azul"> Azulclaro</option>
+        <option value="vermelho"> Vermelho</option>
+        <option value="rosa"> Rosa delicado</option>
+        <option value="amarelo"> Amarelo</option>
+        <option value="preto"> Preto</option>
+    </select>
+
+    <small>
+        O tema escolhido será aplicado somente à ficha individual deste personagem.
+    </small>
+</div>
+
+        </section>
+
+
+
+        <!-- ============================= -->
+        <!-- FICHA -->
+        <!-- ============================= -->
+
+        <section class="admin-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-number">02</span>
+
+                    <div>
+                        <h2>Ficha do personagem</h2>
+                        <p>
+                            Essas informações aparecem na ficha completa.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="char-summary">
+                    Resumo
+                </label>
+
+                <textarea
+                    id="char-summary"
+                    rows="3"
+                    placeholder="Uma breve apresentação do personagem..."
+                ></textarea>
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="char-personality">
+                    Personalidade
+                </label>
+
+                <textarea
+                    id="char-personality"
+                    rows="4"
+                    placeholder="Como esse personagem é?"
+                ></textarea>
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="char-bio">
+                    História / Lore
+                </label>
+
+                <textarea
+                    id="char-bio"
+                    rows="6"
+                    placeholder="Conte a história do personagem..."
+                ></textarea>
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="char-curiosities">
+                    Curiosidades
+                </label>
+
+                <textarea
+                    id="char-curiosities"
+                    rows="4"
+                    placeholder="Pequenas informações, hábitos, gostos ou fatos curiosos..."
+                ></textarea>
+
+            </div>
+
+
+            <!-- RELAÇÕES -->
+
+            <div class="sub-secao">
+
+                <div class="sub-heading">
+
+                    <div>
+                        <i class="fa-solid fa-heart"></i>
+
+                        <div>
+                            <h3>Relações</h3>
+
+                            <p>
+                                Adicione personagens relacionados.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div id="relations-container"></div>
+
+
+                <button
+                    type="button"
+                    class="btn-secundario"
+                    id="btn-add-relation"
+                >
+                    <i class="fa-solid fa-plus"></i>
+                    Adicionar vínculo
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ============================= -->
+        <!-- PREVIEWS -->
+        <!-- ============================= -->
+
+        <section class="preview-area">
+
+            <!-- CARD DA GALERIA -->
+
+            <div class="preview-box">
+
+                <div class="preview-heading">
+
+                    <span>03</span>
+
+                    <div>
+                        <h2>Preview do card</h2>
+                        <p>Como aparecerá na galeria.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="gallery-preview">
+
+                    <div class="gallery-preview-image">
+
+                        <img
+                            id="pv-gallery-img"
+                            src=""
+                            alt="Preview"
+                        >
+
+                        <div
+                            class="no-image"
+                            id="pv-no-image"
+                        >
+                            <i class="fa-solid fa-image"></i>
+                            <span>Sem foto</span>
+                        </div>
+
+                    </div>
+
+
+                    <h3 id="pv-gallery-name">
+                        Nome
+                    </h3>
+
+
+                    <a href="#" class="preview-button">
+                        Ler mais
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FICHA -->
+
+            <div class="preview-box">
+
+                <div class="preview-heading">
+
+                    <span>04</span>
+
+                    <div>
+                        <h2>Preview da ficha</h2>
+                        <p>Como aparecerá ao abrir o personagem.</p>
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="sheet-preview"
+                    id="sheet-preview"
+                >
+
+                    <div class="sheet-header">
+
+                        <div class="sheet-avatar">
+
+                            <img
+                                id="pv-sheet-img"
+                                src=""
+                                alt="Preview"
+                            >
+
+                            <div
+                                class="no-image"
+                                id="pv-sheet-no-image"
+                            >
+                                <i class="fa-solid fa-image"></i>
+                            </div>
+
+                        </div>
+
+
+                        <div class="sheet-name-area">
+
+                            <h3 id="pv-sheet-name">
+                                Nome
+                            </h3>
+
+                            <div
+                                class="sheet-stats"
+                                id="pv-sheet-stats"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="sheet-section"
+                        id="preview-summary-section"
+                    >
+                        <h4>Resumo</h4>
+                        <p id="pv-summary">
+                            —
+                        </p>
+                    </div>
+
+
+                    <div
+                        class="sheet-section"
+                        id="preview-personality-section"
+                    >
+                        <h4>Personalidade</h4>
+                        <p id="pv-personality">
+                            —
+                        </p>
+                    </div>
+
+
+                    <div
+                        class="sheet-section"
+                        id="preview-history-section"
+                    >
+                        <h4>História</h4>
+                        <p id="pv-bio">
+                            —
+                        </p>
+                    </div>
+
+
+                    <div
+                        class="sheet-section"
+                        id="preview-curiosities-section"
+                    >
+                        <h4>Curiosidades</h4>
+                        <p id="pv-curiosities">
+                            —
+                        </p>
+                    </div>
+
+
+                    <div
+                        class="sheet-section"
+                        id="preview-relations-section"
+                    >
+                        <h4>Relações</h4>
+
+                        <div
+                            id="pv-relations-list"
+                            class="preview-relations"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- SALVAR -->
+
+        <button
+            type="submit"
+            class="btn-save"
+        >
+            <i class="fa-solid fa-floppy-disk"></i>
+            Salvar personagem
+        </button>
+
+    </form>
+
+
+
+    <!-- ============================= -->
+    <!-- PERSONAGENS CADASTRADOS -->
+    <!-- ============================= -->
+
+    <section class="admin-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="section-number">05</span>
+
+                <div>
+                    <h2>Personagens cadastrados</h2>
+                    <p>Personagens já salvos no sistema.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="lista"
+            id="characters-list"
+        >
+
+            <div class="lista-vazia">
+                <i class="fa-solid fa-users"></i>
+                <p>Nenhum personagem cadastrado.</p>
+            </div>
+
+        </div>
+
+    </section></main>
+
+
+<footer class="footer">
+    <p>© 2026 yuArts</p>
+</footer>
+
+
+<script type="module" src="addpers.js"></script>
+
+</body>
+</html>

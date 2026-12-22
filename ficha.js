@@ -1,15 +1,17 @@
+
 import { db } from "./firebase-config.js";
 
 import {
     doc,
-    getDoc
+    getDoc,
+    collection,
+    getDocs,
+    query,
+    where
 } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-
 
 const container = document.getElementById("characterContainer");
 
-
-// Pega o ID que veio na URL
 const params = new URLSearchParams(window.location.search);
 const characterId = params.get("id");
 
@@ -17,7 +19,6 @@ const characterId = params.get("id");
 async function carregarFicha() {
 
     if (!characterId) {
-
         container.innerHTML = `
             <div class="error-state">
                 <i class="fa-solid fa-circle-exclamation"></i>
@@ -25,28 +26,16 @@ async function carregarFicha() {
                 <p>Nenhum ID foi informado na URL.</p>
             </div>
         `;
-
         return;
     }
 
-
     try {
-
         console.log("Buscando personagem:", characterId);
 
-
-        const personagemRef = doc(
-            db,
-            "personagens",
-            characterId
-        );
-
-
+        const personagemRef = doc(db, "personagens", characterId);
         const personagemSnap = await getDoc(personagemRef);
 
-
         if (!personagemSnap.exists()) {
-
             container.innerHTML = `
                 <div class="error-state">
                     <i class="fa-solid fa-circle-exclamation"></i>
@@ -54,27 +43,32 @@ async function carregarFicha() {
                     <p>Esse personagem não existe no Firestore.</p>
                 </div>
             `;
-
             return;
         }
 
-
         const personagem = personagemSnap.data();
-
 
         console.log("Personagem encontrado:", personagem);
 
-
-        renderizarFicha(personagem);
-
-
-    } catch (erro) {
-
-        console.error(
-            "Erro ao carregar ficha:",
-            erro
+        // Busca as artes associadas ao personagem
+        const artesQuery = query(
+            collection(db, "artes"),
+            where("personagens", "array-contains", characterId)
         );
 
+        const artesSnapshot = await getDocs(artesQuery);
+
+        const artes = artesSnapshot.docs.map(documento => ({
+            id: documento.id,
+            ...documento.data()
+        }));
+
+        console.log("Artes encontradas:", artes);
+
+        renderizarFicha(personagem, artes);
+
+    } catch (erro) {
+        console.error("Erro ao carregar ficha:", erro);
 
         container.innerHTML = `
             <div class="error-state">
@@ -83,22 +77,36 @@ async function carregarFicha() {
                 <p>Verifique o console para mais detalhes.</p>
             </div>
         `;
-
     }
-
 }
 
 
-function renderizarFicha(personagem) {
+function renderizarFicha(personagem, artes = []) {
 
     const relacoes = Array.isArray(personagem.relacoes)
         ? personagem.relacoes
         : [];
 
+    const temasPermitidos = [
+        "floresta",
+        "fadas",
+        "sombrio",
+        "celestial",
+        "azul",
+        "vermelho",
+        "rosa",
+        "amarelo",
+        "preto"
+    ];
+
+    const temaFicha = temasPermitidos.includes(personagem.temaFicha)
+        ? personagem.temaFicha
+        : "floresta";
+
 
     container.innerHTML = `
 
-        <article class="character-sheet">
+        <article class="character-sheet" data-theme="${temaFicha}">
 
             <header class="profile-header">
 
@@ -123,13 +131,11 @@ function renderizarFicha(personagem) {
 
                 </div>
 
-
                 <div class="profile-meta">
 
                     <h1 class="char-title">
                         ${personagem.nome || "Sem nome"}
                     </h1>
-
 
                     <div class="stats-grid">
 
@@ -143,10 +149,8 @@ function renderizarFicha(personagem) {
                                 <strong>${personagem.idade}</strong>
                             </div>
                             `
-                            :
-                            ""
+                            : ""
                         }
-
 
                         ${
                             personagem.genero
@@ -158,10 +162,8 @@ function renderizarFicha(personagem) {
                                 <strong>${personagem.genero}</strong>
                             </div>
                             `
-                            :
-                            ""
+                            : ""
                         }
-
 
                         ${
                             personagem.ocupacao
@@ -173,8 +175,7 @@ function renderizarFicha(personagem) {
                                 <strong>${personagem.ocupacao}</strong>
                             </div>
                             `
-                            :
-                            ""
+                            : ""
                         }
 
                     </div>
@@ -189,7 +190,6 @@ function renderizarFicha(personagem) {
                 ?
                 `
                 <section class="info-section">
-
                     <h2 class="section-title">
                         <i class="fa-solid fa-book-open"></i>
                         Resumo
@@ -198,11 +198,9 @@ function renderizarFicha(personagem) {
                     <div class="section-content">
                         <p>${personagem.resumo}</p>
                     </div>
-
                 </section>
                 `
-                :
-                ""
+                : ""
             }
 
 
@@ -211,7 +209,6 @@ function renderizarFicha(personagem) {
                 ?
                 `
                 <section class="info-section">
-
                     <h2 class="section-title">
                         <i class="fa-solid fa-heart"></i>
                         Personalidade
@@ -220,11 +217,9 @@ function renderizarFicha(personagem) {
                     <div class="section-content">
                         <p>${personagem.personalidade}</p>
                     </div>
-
                 </section>
                 `
-                :
-                ""
+                : ""
             }
 
 
@@ -233,7 +228,6 @@ function renderizarFicha(personagem) {
                 ?
                 `
                 <section class="info-section">
-
                     <h2 class="section-title">
                         <i class="fa-solid fa-scroll"></i>
                         História
@@ -242,11 +236,9 @@ function renderizarFicha(personagem) {
                     <div class="section-content">
                         <p>${personagem.historia}</p>
                     </div>
-
                 </section>
                 `
-                :
-                ""
+                : ""
             }
 
 
@@ -255,7 +247,6 @@ function renderizarFicha(personagem) {
                 ?
                 `
                 <section class="info-section">
-
                     <h2 class="section-title">
                         <i class="fa-solid fa-star"></i>
                         Curiosidades
@@ -264,65 +255,107 @@ function renderizarFicha(personagem) {
                     <div class="section-content">
                         <p>${personagem.curiosidades}</p>
                     </div>
-
                 </section>
                 `
-                :
-                ""
+                : ""
             }
 
 
             ${
-    relacoes.length > 0
-    ?
-    `
-    <section class="info-section">
+                relacoes.length > 0
+                ?
+                `
+                <section class="info-section">
+                    <h2 class="section-title">
+                        <i class="fa-solid fa-users"></i>
+                        Relações
+                    </h2>
 
-        <h2 class="section-title">
-            <i class="fa-solid fa-users"></i>
-            Relações
-        </h2>
+                    <div class="relations-list">
 
-    <div class="relations-list">
+                        ${relacoes.map(relacao => `
 
-          ${relacoes.map(relacao => `
+                            <div class="relation-item">
 
-  <div class="relation-item">
+                                <div class="relation-avatar">
+                                    <i class="fa-solid fa-user"></i>
+                                </div>
 
-    <div class="relation-avatar">
-        <i class="fa-solid fa-user"></i>
-    </div>
+                                <div class="relation-info">
+                                    <strong>
+                                        ${relacao.alvo || "Personagem"}
+                                    </strong>
 
-    <div class="relation-info">
+                                    ${
+                                        relacao.tipo
+                                        ? `<span>${relacao.tipo}</span>`
+                                        : ""
+                                    }
+                                </div>
 
-        <strong>
-            ${relacao.alvo || "Personagem"}
-        </strong>
+                            </div>
 
-        ${
-            relacao.tipo
-            ? `<span>${relacao.tipo}</span>`
-            : ""
-        }
+                        `).join("")}
 
-    </div>
+                    </div>
+                </section>
+                `
+                : ""
+            }
 
-</div>
 
-`).join("")}
+            ${
+                artes.length > 0
+                ?
+                `
+                <section class="info-section art-gallery-section">
 
-        </div>
+                    <h2 class="section-title">
+                        <i class="fa-solid fa-palette"></i>
+                        Artes deste personagem
+                    </h2>
 
-    </section>
-    `
-    :
-    ""
-}
+                    <div class="character-art-gallery">
+
+                        ${artes.map(arte => `
+
+                            <div class="character-art-card">
+
+                                <img
+                                    src="${arte.imagemBase64 || ""}"
+                                    alt="${arte.titulo || "Desenho"}"
+                                    loading="lazy"
+                                >
+
+                                <div class="character-art-info">
+
+                                    <h3>
+                                        ${arte.titulo || "Sem título"}
+                                    </h3>
+
+                                    ${
+                                        arte.descricao
+                                        ?
+                                        `<p>${arte.descricao}</p>`
+                                        : ""
+                                    }
+
+                                </div>
+
+                            </div>
+
+                        `).join("")}
+
+                    </div>
+
+                </section>
+                `
+                : ""
+            }
 
         </article>
 
     `;
-
 }
 
 
